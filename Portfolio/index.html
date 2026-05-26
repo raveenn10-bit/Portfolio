@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Harshwebz, Chamilka Harshan, Web Designer, Sri Lanka, Portfolio, Entrepreneur, Wish Mobilez">
+    <meta name="description" content="Portfolio of Kankanamge Chamilka Harshan — Web Designer, Entrepreneur &amp; Founder of Wish Mobilez.">
+    <meta name="author" content="Kankanamge Chamilka Harshan">
+    <title>Harshwebz | Chamilka Harshan — Web Designer &amp; Entrepreneur</title>
+
+    <!-- Google Fonts: Raleway + Playfair Display + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Raleway:wght@200;300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== AUDIO ===== -->
+    <audio id="intro-audio" preload="auto"><source src="Assests/intro.mp3" type="audio/mpeg"></audio>
+    <audio id="bg-audio" loop preload="auto"><source src="Assests/Sound.mp3" type="audio/mpeg"></audio>
+
+    <!-- ===== PRELOADER (auto-fade after 6 seconds) ===== -->
+    <div class="preloader" id="preloader">
+        <div class="pl-rings">
+            <div class="pl-ring pl-ring-1"></div>
+            <div class="pl-ring pl-ring-2"></div>
+            <div class="pl-ring pl-ring-3"></div>
+        </div>
+        <div class="pl-content">
+            <div class="pl-logo">Harsh<span>webz</span></div>
+            <p class="pl-tagline">Web Designer &amp; Entrepreneur</p>
+            <div class="pl-bar"><div class="pl-progress" id="pl-progress"></div></div>
+            <p class="pl-hint">Loading experience…</p>
+        </div>
+    </div>
+
+    <!-- ===== 3D SCROLL BUTTERFLY (realistic, large) ===== -->
+    <div class="butterfly-wrap" id="scroll-butterfly">
+        <svg class="bfly-svg" viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Left forewing gradient - iridescent blue-teal-white -->
+                <radialGradient id="lfwG" cx="72%" cy="35%" r="65%">
+                    <stop offset="0%"   stop-color="#e8f8ff" stop-opacity="1"/>
+                    <stop offset="15%"  stop-color="#7de8ff" stop-opacity="0.97"/>
+                    <stop offset="35%"  stop-color="#00c8f0" stop-opacity="0.95"/>
+                    <stop offset="60%"  stop-color="#0090d8" stop-opacity="0.92"/>
+                    <stop offset="85%"  stop-color="#005fa8" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#003a7a" stop-opacity="0.85"/>
+                </radialGradient>
+                <!-- Left hindwing gradient - deeper teal -->
+                <radialGradient id="lhwG" cx="68%" cy="40%" r="65%">
+                    <stop offset="0%"   stop-color="#c0f0ff" stop-opacity="0.95"/>
+                    <stop offset="30%"  stop-color="#00b0e0" stop-opacity="0.90"/>
+                    <stop offset="70%"  stop-color="#0070c0" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#002a60" stop-opacity="0.82"/>
+                </radialGradient>
+                <!-- Right forewing gradient -->
+                <radialGradient id="rfwG" cx="28%" cy="35%" r="65%">
+                    <stop offset="0%"   stop-color="#e8f8ff" stop-opacity="1"/>
+                    <stop offset="15%"  stop-color="#7de8ff" stop-opacity="0.97"/>
+                    <stop offset="35%"  stop-color="#00c8f0" stop-opacity="0.95"/>
+                    <stop offset="60%"  stop-color="#0090d8" stop-opacity="0.92"/>
+                    <stop offset="85%"  stop-color="#005fa8" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#003a7a" stop-opacity="0.85"/>
+                </radialGradient>
+                <!-- Right hindwing gradient -->
+                <radialGradient id="rhwG" cx="32%" cy="40%" r="65%">
+                    <stop offset="0%"   stop-color="#c0f0ff" stop-opacity="0.95"/>
+                    <stop offset="30%"  stop-color="#00b0e0" stop-opacity="0.90"/>
+                    <stop offset="70%"  stop-color="#0070c0" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#002a60" stop-opacity="0.82"/>
+                </radialGradient>
+                <!-- Shimmer highlight gradient -->
+                <linearGradient id="shimmerG" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.6"/>
+                    <stop offset="40%" stop-color="#a0e8ff" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <!-- Glow filter -->
+                <filter id="bflyGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0   0 0.5 0.8 0 0.2   1 1 1 0 0.5   0 0 0 0.7 0" result="coloredBlur"/>
+                    <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <!-- Shimmer animation filter -->
+                <filter id="shimmerF">
+                    <feGaussianBlur stdDeviation="1" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <!-- Dark vein style -->
+                <style>
+                    .vein { fill:none; stroke:rgba(0,30,80,0.35); stroke-linecap:round; }
+                    .vein-lt { fill:none; stroke:rgba(255,255,255,0.22); stroke-linecap:round; }
+                    .wing-border { fill:none; stroke:rgba(0,60,140,0.5); stroke-width:1.2; }
+                    .spot-outer { fill:rgba(255,255,255,0.18); }
+                    .spot-mid   { fill:rgba(180,240,255,0.35); }
+                    .spot-inner { fill:rgba(255,255,255,0.65); }
+                </style>
+            </defs>
+
+            <!-- ========== LEFT WINGS ========== -->
+            <g class="wing-group-l" id="wing-l-group">
+
+                <!-- LEFT FOREWING -->
+                <g filter="url(#bflyGlow)" class="lfw-group">
+                    <!-- Main wing fill -->
+                    <path class="wing-l-fw"
+                        d="M160 138
+                           C145 110, 125 82, 100 62
+                           C 75  42,  42  28,  22  35
+                           C  5  40,   4  58,  12  75
+                           C 22  94,  48 108,  75 118
+                           C100 126, 132 132, 160 138 Z"
+                        fill="url(#lfwG)"/>
+                    <!-- Shimmer overlay -->
+                    <path class="wing-l-fw-shimmer"
+                        d="M160 138 C145 110, 125 82, 100 62 C 75 42, 42 28, 22 35 C 5 40, 4 58, 12 75 C 22 94, 48 108, 75 118 C100 126, 132 132, 160 138 Z"
+                        fill="url(#shimmerG)" opacity="0.7" filter="url(#shimmerF)"
+                        class="bfly-shimmer"/>
+                    <!-- Border highlight -->
+                    <path class="wing-border"
+                        d="M160 138 C145 110, 125 82, 100 62 C 75 42, 42 28, 22 35 C 5 40, 4 58, 12 75 C 22 94, 48 108, 75 118 C100 126, 132 132, 160 138 Z"
+                        stroke="rgba(180,240,255,0.5)" stroke-width="1.5"/>
+                    <!-- Wing veins (dark) -->
+                    <line x1="160" y1="138" x2="22"  y2="35"  class="vein" stroke-width="1.4"/>
+                    <line x1="160" y1="138" x2="10"  y2="55"  class="vein" stroke-width="1.2"/>
+                    <line x1="160" y1="138" x2="16"  y2="78"  class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="138" x2="40"  y2="110" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="138" x2="68"  y2="125" class="vein" stroke-width="0.9"/>
+                    <!-- Cross veins -->
+                    <path d="M 55 72 Q 85 68, 120 80" class="vein" stroke-width="0.7"/>
+                    <path d="M 35 90 Q 70 88, 110 100" class="vein" stroke-width="0.7"/>
+                    <!-- Wing veins (light highlight) -->
+                    <line x1="160" y1="138" x2="22"  y2="35"  class="vein-lt" stroke-width="0.6"/>
+                    <line x1="160" y1="138" x2="10"  y2="55"  class="vein-lt" stroke-width="0.5"/>
+                    <!-- Eye spots LFW -->
+                    <ellipse cx="58"  cy="58"  rx="11" ry="10" class="spot-outer"/>
+                    <ellipse cx="58"  cy="58"  rx="7"  ry="6.5" class="spot-mid"/>
+                    <ellipse cx="58"  cy="58"  rx="3.5" ry="3"  class="spot-inner"/>
+                    <ellipse cx="58"  cy="58"  rx="1.2" ry="1"  fill="rgba(0,0,0,0.4)"/>
+                    <ellipse cx="40"  cy="100" rx="7"  ry="6.5" class="spot-outer"/>
+                    <ellipse cx="40"  cy="100" rx="4"  ry="3.5" class="spot-mid"/>
+                    <ellipse cx="40"  cy="100" rx="1.8" ry="1.5" class="spot-inner"/>
+                    <!-- Wing tip dots -->
+                    <circle cx="28" cy="44"  r="3" fill="rgba(255,255,255,0.4)"/>
+                    <circle cx="16" cy="68"  r="2" fill="rgba(255,255,255,0.3)"/>
+                </g>
+
+                <!-- LEFT HINDWING -->
+                <g filter="url(#bflyGlow)">
+                    <path class="wing-l-hw"
+                        d="M160 142
+                           C145 155, 120 165, 92 170
+                           C 65 174,  38 172,  20 162
+                           C  5 153,   4 140,  10 128
+                           C 17 116,  32 110,  52 110
+                           C 72 110,  95 118, 118 128
+                           C135 135, 150 140, 160 142 Z"
+                        fill="url(#lhwG)"/>
+                    <path
+                        d="M160 142 C145 155, 120 165, 92 170 C 65 174, 38 172, 20 162 C 5 153, 4 140, 10 128 C 17 116, 32 110, 52 110 C 72 110, 95 118, 118 128 C135 135, 150 140, 160 142 Z"
+                        fill="url(#shimmerG)" opacity="0.5"/>
+                    <path class="wing-border"
+                        d="M160 142 C145 155, 120 165, 92 170 C 65 174, 38 172, 20 162 C 5 153, 4 140, 10 128 C 17 116, 32 110, 52 110 C 72 110, 95 118, 118 128 C135 135, 150 140, 160 142 Z"
+                        stroke="rgba(160,230,255,0.4)" stroke-width="1.2"/>
+                    <!-- Hindwing veins -->
+                    <line x1="160" y1="142" x2="18"  y2="148" class="vein" stroke-width="1.2"/>
+                    <line x1="160" y1="142" x2="10"  y2="130" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="142" x2="30"  y2="168" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="142" x2="68"  y2="174" class="vein" stroke-width="0.9"/>
+                    <line x1="160" y1="142" x2="110" y2="168" class="vein" stroke-width="0.8"/>
+                    <path d="M 40 145 Q 80 142, 120 148" class="vein" stroke-width="0.6"/>
+                    <!-- Hindwing spots -->
+                    <ellipse cx="62" cy="155" rx="9" ry="8" class="spot-outer"/>
+                    <ellipse cx="62" cy="155" rx="5.5" ry="5" class="spot-mid"/>
+                    <ellipse cx="62" cy="155" rx="2.5" ry="2.2" class="spot-inner"/>
+                    <!-- Tail lobe scallops -->
+                    <ellipse cx="92" cy="171" rx="5" ry="3.5" fill="rgba(255,255,255,0.25)"/>
+                    <ellipse cx="72" cy="173" rx="4" ry="3" fill="rgba(255,255,255,0.2)"/>
+                </g>
+            </g>
+
+            <!-- ========== RIGHT WINGS ========== -->
+            <g class="wing-group-r" id="wing-r-group">
+
+                <!-- RIGHT FOREWING -->
+                <g filter="url(#bflyGlow)" class="rfw-group">
+                    <path class="wing-r-fw"
+                        d="M160 138
+                           C175 110, 195 82, 220 62
+                           C245  42, 278  28, 298  35
+                           C315  40, 316  58, 308  75
+                           C298  94, 272 108, 245 118
+                           C220 126, 188 132, 160 138 Z"
+                        fill="url(#rfwG)"/>
+                    <path
+                        d="M160 138 C175 110, 195 82, 220 62 C245 42, 278 28, 298 35 C315 40, 316 58, 308 75 C298 94, 272 108, 245 118 C220 126, 188 132, 160 138 Z"
+                        fill="url(#shimmerG)" opacity="0.7" class="bfly-shimmer"/>
+                    <path class="wing-border"
+                        d="M160 138 C175 110, 195 82, 220 62 C245 42, 278 28, 298 35 C315 40, 316 58, 308 75 C298 94, 272 108, 245 118 C220 126, 188 132, 160 138 Z"
+                        stroke="rgba(180,240,255,0.5)" stroke-width="1.5"/>
+                    <!-- Veins -->
+                    <line x1="160" y1="138" x2="298" y2="35"  class="vein" stroke-width="1.4"/>
+                    <line x1="160" y1="138" x2="310" y2="55"  class="vein" stroke-width="1.2"/>
+                    <line x1="160" y1="138" x2="304" y2="78"  class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="138" x2="280" y2="110" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="138" x2="252" y2="125" class="vein" stroke-width="0.9"/>
+                    <path d="M 265 72 Q 235 68, 200 80" class="vein" stroke-width="0.7"/>
+                    <path d="M 285 90 Q 250 88, 210 100" class="vein" stroke-width="0.7"/>
+                    <line x1="160" y1="138" x2="298" y2="35"  class="vein-lt" stroke-width="0.6"/>
+                    <!-- Eye spots RFW -->
+                    <ellipse cx="262" cy="58"  rx="11" ry="10" class="spot-outer"/>
+                    <ellipse cx="262" cy="58"  rx="7"  ry="6.5" class="spot-mid"/>
+                    <ellipse cx="262" cy="58"  rx="3.5" ry="3"  class="spot-inner"/>
+                    <ellipse cx="262" cy="58"  rx="1.2" ry="1"  fill="rgba(0,0,0,0.4)"/>
+                    <ellipse cx="280" cy="100" rx="7"  ry="6.5" class="spot-outer"/>
+                    <ellipse cx="280" cy="100" rx="4"  ry="3.5" class="spot-mid"/>
+                    <ellipse cx="280" cy="100" rx="1.8" ry="1.5" class="spot-inner"/>
+                    <circle cx="292" cy="44"  r="3" fill="rgba(255,255,255,0.4)"/>
+                    <circle cx="304" cy="68"  r="2" fill="rgba(255,255,255,0.3)"/>
+                </g>
+
+                <!-- RIGHT HINDWING -->
+                <g filter="url(#bflyGlow)">
+                    <path class="wing-r-hw"
+                        d="M160 142
+                           C175 155, 200 165, 228 170
+                           C255 174, 282 172, 300 162
+                           C315 153, 316 140, 310 128
+                           C303 116, 288 110, 268 110
+                           C248 110, 225 118, 202 128
+                           C185 135, 170 140, 160 142 Z"
+                        fill="url(#rhwG)"/>
+                    <path
+                        d="M160 142 C175 155, 200 165, 228 170 C255 174, 282 172, 300 162 C315 153, 316 140, 310 128 C303 116, 288 110, 268 110 C248 110, 225 118, 202 128 C185 135, 170 140, 160 142 Z"
+                        fill="url(#shimmerG)" opacity="0.5"/>
+                    <path class="wing-border"
+                        d="M160 142 C175 155, 200 165, 228 170 C255 174, 282 172, 300 162 C315 153, 316 140, 310 128 C303 116, 288 110, 268 110 C248 110, 225 118, 202 128 C185 135, 170 140, 160 142 Z"
+                        stroke="rgba(160,230,255,0.4)" stroke-width="1.2"/>
+                    <!-- Veins -->
+                    <line x1="160" y1="142" x2="302" y2="148" class="vein" stroke-width="1.2"/>
+                    <line x1="160" y1="142" x2="310" y2="130" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="142" x2="290" y2="168" class="vein" stroke-width="1.0"/>
+                    <line x1="160" y1="142" x2="252" y2="174" class="vein" stroke-width="0.9"/>
+                    <line x1="160" y1="142" x2="210" y2="168" class="vein" stroke-width="0.8"/>
+                    <path d="M 280 145 Q 240 142, 200 148" class="vein" stroke-width="0.6"/>
+                    <ellipse cx="258" cy="155" rx="9" ry="8" class="spot-outer"/>
+                    <ellipse cx="258" cy="155" rx="5.5" ry="5" class="spot-mid"/>
+                    <ellipse cx="258" cy="155" rx="2.5" ry="2.2" class="spot-inner"/>
+                    <ellipse cx="228" cy="171" rx="5" ry="3.5" fill="rgba(255,255,255,0.25)"/>
+                    <ellipse cx="248" cy="173" rx="4" ry="3" fill="rgba(255,255,255,0.2)"/>
+                </g>
+            </g>
+
+            <!-- ========== BODY ========== -->
+            <g id="bfly-body">
+                <!-- Thorax -->
+                <ellipse cx="160" cy="132" rx="5.5" ry="8"
+                    fill="url(#lfwG)" stroke="rgba(0,40,100,0.6)" stroke-width="1"
+                    filter="url(#bflyGlow)"/>
+                <!-- Abdomen segments -->
+                <ellipse cx="160" cy="146" rx="4.5" ry="5.5" fill="#0070b8" stroke="rgba(0,30,80,0.5)" stroke-width="0.8"/>
+                <ellipse cx="160" cy="156" rx="4" ry="5"   fill="#005fa0" stroke="rgba(0,30,80,0.5)" stroke-width="0.8"/>
+                <ellipse cx="160" cy="165" rx="3.5" ry="4.5" fill="#004e88" stroke="rgba(0,30,80,0.5)" stroke-width="0.8"/>
+                <ellipse cx="160" cy="173" rx="3" ry="4"   fill="#003d70" stroke="rgba(0,30,80,0.5)" stroke-width="0.8"/>
+                <ellipse cx="160" cy="180" rx="2.2" ry="3.5" fill="#002d58"/>
+                <!-- Abdomen highlight stripe -->
+                <line x1="160" y1="144" x2="160" y2="182" stroke="rgba(180,240,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Head -->
+                <circle cx="160" cy="124" r="5.5"
+                    fill="#0060a8" stroke="rgba(0,40,100,0.7)" stroke-width="1"
+                    filter="url(#bflyGlow)"/>
+                <!-- Eyes -->
+                <circle cx="157" cy="122" r="2" fill="rgba(0,0,0,0.7)"/>
+                <circle cx="163" cy="122" r="2" fill="rgba(0,0,0,0.7)"/>
+                <circle cx="156.8" cy="121.5" r="0.7" fill="rgba(255,255,255,0.9)"/>
+                <circle cx="162.8" cy="121.5" r="0.7" fill="rgba(255,255,255,0.9)"/>
+                <!-- Antennae - curved with club tips -->
+                <path d="M157 120 C152 112, 140 100, 130 88" stroke="rgba(0,40,100,0.9)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                <circle cx="130" cy="88" r="3.5" fill="#0070b8" stroke="rgba(0,40,100,0.6)" stroke-width="0.8"/>
+                <circle cx="130" cy="88" r="1.5" fill="rgba(200,240,255,0.8)"/>
+                <path d="M163 120 C168 112, 180 100, 190 88" stroke="rgba(0,40,100,0.9)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                <circle cx="190" cy="88" r="3.5" fill="#0070b8" stroke="rgba(0,40,100,0.6)" stroke-width="0.8"/>
+                <circle cx="190" cy="88" r="1.5" fill="rgba(200,240,255,0.8)"/>
+                <!-- Legs (3 pairs, stylised) -->
+                <path d="M157 134 Q146 142, 138 150" stroke="rgba(0,40,100,0.5)" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+                <path d="M157 140 Q144 146, 136 156" stroke="rgba(0,40,100,0.4)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <path d="M157 148 Q146 152, 138 162" stroke="rgba(0,40,100,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+                <path d="M163 134 Q174 142, 182 150" stroke="rgba(0,40,100,0.5)" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+                <path d="M163 140 Q176 146, 184 156" stroke="rgba(0,40,100,0.4)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                <path d="M163 148 Q174 152, 182 162" stroke="rgba(0,40,100,0.35)" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+            </g>
+        </svg>
+    </div>
+
+
+    <!-- ===== CURSOR TRAIL ===== -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- ===== FLOATING CONTROLS ===== -->
+    <div class="floating-controls">
+        <!-- Sound Toggle -->
+        <button class="sound-toggle floating-btn" id="sound-toggle" aria-label="Toggle sound">
+            <span class="sound-on">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </span>
+            <span class="sound-off" style="display:none">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </span>
+            <span class="stxt">Sound</span>
+        </button>
+
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/94770663154" target="_blank" rel="noopener noreferrer" class="whatsapp-float floating-btn" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            <span class="stxt">Chat</span>
+        </a>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="#home">
+                <img src="logo.jpg" alt="Harshwebz Logo">
+                Harsh<span>webz</span>
+            </a>
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home"       class="nav-link active">Home</a></li>
+                    <li><a href="#about"      class="nav-link">About</a></li>
+                    <li><a href="#services"   class="nav-link">Services</a></li>
+                    <li><a href="#works"      class="nav-link">Works</a></li>
+                    <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+                    <li><a href="#contact"    class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <button class="nav-toggler" id="nav-toggler" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== SECTION 1: HERO ========== -->
+    <section id="home" class="banner" data-section="0">
+        <!-- Background Video -->
+        <video class="banner-video" autoplay loop muted playsinline>
+            <source src="Assests/Video 1.mp4" type="video/mp4">
+        </video>
+        <!-- Floating particles -->
+        <div class="particles" id="particles"></div>
+        <div class="banner-overlay"></div>
+        <div class="container">
+            <div class="banner-caption">
+                <p class="banner-eyebrow"><span class="eyebrow-line"></span> Hello, I'm</p>
+                <h1 class="hero-name">
+                    <span class="hero-first">Chamilka</span>
+                    <span class="hero-last">Harshan</span>
+                </h1>
+                <div class="hero-role-wrap">
+                    <span class="hero-role-prefix">Specialized in </span>
+                    <span class="hero-role" id="typing-text">Web Design.</span><span class="typing-cur">|</span>
+                </div>
+                <p class="hero-sub">Web Designer &amp; Entrepreneur · Founder of <em>Wish Mobilez</em> · Sri Lanka</p>
+                <div class="banner-actions">
+                    <a href="#works" class="btn-hero-primary">Explore Work
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <a href="https://wa.me/94770663154" target="_blank" class="btn-hero-outline">WhatsApp Me</a>
+                </div>
+                <div class="hero-toolkit">
+                    <span class="tk-label">Toolkit</span>
+                    <div class="tk-tags">
+                        <span>Photoshop</span><span>Canva Pro</span><span>HTML/CSS</span><span>E‑Commerce</span><span>Branding</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-hint" id="scroll-hint">
+            <span class="scroll-hint-line"></span>
+            <span class="scroll-hint-dot"></span>
+        </a>
+    </section>
+
+    <!-- ========== SECTION 2: ABOUT ========== -->
+    <section id="about" class="about-section" data-section="1">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-photo-col">
+                    <div class="about-photo-frame">
+                        <img src="profile.jpg" alt="Kankanamge Chamilka Harshan" class="about-photo">
+                        <div class="photo-badge">
+                            <span class="badge-num">23</span>
+                            <span class="badge-lbl">Years</span>
+                        </div>
+                        <!-- Floating accent shapes -->
+                        <div class="photo-accent photo-accent-1"></div>
+                        <div class="photo-accent photo-accent-2"></div>
+                    </div>
+                </div>
+                <div class="about-content-col">
+                    <div class="section-heading">
+                        <p class="sh-tag">About Me</p>
+                        <h2 class="sh-title">Who I <em>Am</em></h2>
+                        <div class="sh-line"></div>
+                    </div>
+                    <p class="about-lead">I bridge the gap between striking visual identity and functional digital experiences.</p>
+                    <p class="about-body">As a <strong>Web Designer, Graphic Artist &amp; Entrepreneur</strong> based in Sri Lanka, I'm the Founder of <strong>Wish Mobilez</strong>. I build responsive websites and cohesive brand assets that help businesses launch, scale, and deeply connect with their audience.</p>
+                    <div class="meta-table">
+                        <div class="meta-row"><span class="meta-key">Full Name</span><span class="meta-val">Kankanamge Chamilka Harshan</span></div>
+                        <div class="meta-row"><span class="meta-key">Age</span><span class="meta-val">23 · Born February 28, 2003</span></div>
+                        <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Galle · Matara · Colombo, Sri Lanka</span></div>
+                        <div class="meta-row"><span class="meta-key">Business</span><span class="meta-val">Wish Mobilez — Founder &amp; CEO</span></div>
+                        <div class="meta-row"><span class="meta-key">Phone</span><span class="meta-val">+94 770 663 154</span></div>
+                        <div class="meta-row"><span class="meta-key">Email</span><span class="meta-val">chamilka.ch@gmail.com</span></div>
+                    </div>
+                    <div class="about-socials">
+                        <a href="https://github.com/chamilkaharshan"      target="_blank" class="soc-icon" title="GitHub">GH</a>
+                        <a href="https://linkedin.com/in/chamilkaharshan" target="_blank" class="soc-icon" title="LinkedIn">LI</a>
+                        <a href="https://www.fiverr.com/s/2Kbx5kN"        target="_blank" class="soc-icon" title="Fiverr">FV</a>
+                        <a href="https://instagram.com/chamilka_harshan"  target="_blank" class="soc-icon" title="Instagram">IG</a>
+                        <a href="https://facebook.com/chamilkaharshan"    target="_blank" class="soc-icon" title="Facebook">FB</a>
+                    </div>
+                    <a href="mailto:chamilka.ch@gmail.com" class="main-btn">Hire Me</a>
+                    <div class="interests-duo">
+                        <div class="interest-col">
+                            <h5>Community &amp; Commerce</h5>
+                            <ul>
+                                <li>📍 Active in Matara, Galle &amp; Colombo</li>
+                                <li>🌍 Google Local Guide (Business Mapper)</li>
+                                <li>🤝 Medical Fundraiser on Karuna.lk</li>
+                                <li>📦 Bulk Retail via Daraz &amp; eBay</li>
+                            </ul>
+                        </div>
+                        <div class="interest-col">
+                            <h5>Tech &amp; Gaming</h5>
+                            <ul>
+                                <li>🤖 AI Video Generation Trends</li>
+                                <li>🎮 PC Gamer — Hogwarts Legacy</li>
+                                <li>🪓 God of War Epic Sagas Fan</li>
+                                <li>🎨 Deep Color-Harmonized UX</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: SERVICES ========== -->
+    <section id="services" class="services-section" data-section="2">
+        <div class="container">
+            <div class="section-heading text-center">
+                <p class="sh-tag">Services</p>
+                <h2 class="sh-title">What I <em>Can Do</em></h2>
+                <div class="sh-line center"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h4>Web &amp; Interface Design</h4><p>User-first responsive layouts, mobile &amp; desktop navigation, conversion-path optimization and e-commerce storefronts.</p></div>
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h4>Brand &amp; Graphic Design</h4><p>Custom logos, promotional labels, banner assets and social media templates — Photoshop &amp; Canva Pro.</p></div>
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h4>Asset &amp; Performance</h4><p>Background removal, SEO meta optimization, high-resolution product image preparation and compression.</p></div>
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h4>E-Commerce Strategy</h4><p>Global retail sourcing, bulk procurement, Daraz &amp; eBay catalog architecture and international web standards.</p></div>
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4>Responsive Development</h4><p>HTML5, CSS3, JavaScript ES6+ builds. Seamless scaling from 4K monitors down to mobile viewports.</p></div>
+                <div class="service-card"><div class="service-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div><h4>Support &amp; Consultation</h4><p>Dedicated after-delivery support, design consultation and ongoing client communication sessions.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS ========== -->
+    <section class="stats-section" data-section="2.5">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item"><div class="stat-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h2 class="counter" data-target="40">0</h2><p>Happy Clients</p></div>
+                <div class="stat-item"><div class="stat-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h2 class="counter" data-target="60">0</h2><p>Projects Completed</p></div>
+                <div class="stat-item"><div class="stat-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h2 class="counter" data-target="3">0</h2><p>Awards Earned</p></div>
+                <div class="stat-item"><div class="stat-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><h2 class="counter" data-target="4">0</h2><p>Years Experience</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 4: SELECTED WORKS — Horizontal Scroll Carousel ========== -->
+    <section id="works" class="works-section" data-section="3">
+        <div class="works-header container">
+            <div class="section-heading">
+                <p class="sh-tag">Portfolio</p>
+                <h2 class="sh-title">Work I <em>Have Done</em></h2>
+                <div class="sh-line"></div>
+            </div>
+            <div class="works-nav">
+                <button class="wn-btn" id="wn-prev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="wn-btn" id="wn-next" aria-label="Next">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal scroll track -->
+        <div class="works-track-wrap">
+            <div class="works-track" id="works-track">
+
+                <!-- Card 1 -->
+                <div class="work-card" id="work-1">
+                    <div class="wc-img-wrap">
+                        <div class="wc-browser">
+                            <div class="wc-dots"><span class="bd-r"></span><span class="bd-y"></span><span class="bd-g"></span></div>
+                            <span class="wc-url">hiruzone.netlify.app</span>
+                        </div>
+                        <div class="wc-screen">
+                            <img src="Assests/HiruZone Platform.png" alt="HiruZone Platform" class="wc-img" loading="lazy">
+                            <div class="wc-hover-overlay">
+                                <a href="https://hiruzone.netlify.app/" target="_blank" class="wc-visit-btn">Visit Live Site →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wc-info">
+                        <span class="wc-tag">Web Platform</span>
+                        <h3 class="wc-title">HiruZone Platform</h3>
+                        <p class="wc-desc">A modern, high-performance web platform with clean UI and fully responsive layout for seamless multi-device delivery.</p>
+                        <p class="wc-tech">HTML5 · CSS3 · JavaScript ES6+</p>
+                        <a href="https://hiruzone.netlify.app/" target="_blank" class="wc-link">View Project →</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="work-card" id="work-2">
+                    <div class="wc-img-wrap">
+                        <div class="wc-browser">
+                            <div class="wc-dots"><span class="bd-r"></span><span class="bd-y"></span><span class="bd-g"></span></div>
+                            <span class="wc-url">fiveseasonsalon.netlify.app</span>
+                        </div>
+                        <div class="wc-screen">
+                            <img src="Assests/Five Season Salon Website.png" alt="Five Season Salon" class="wc-img" loading="lazy">
+                            <div class="wc-hover-overlay">
+                                <a href="https://fiveseasonsalon.netlify.app/" target="_blank" class="wc-visit-btn">Visit Live Site →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wc-info">
+                        <span class="wc-tag">Business Website</span>
+                        <h3 class="wc-title">Five Season Salon</h3>
+                        <p class="wc-desc">Premium client-focused website with luxury branding, interactive service menus and structured booking call-to-actions.</p>
+                        <p class="wc-tech">React · Tailwind CSS · UI Animation</p>
+                        <a href="https://fiveseasonsalon.netlify.app/" target="_blank" class="wc-link">View Project →</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="work-card" id="work-3">
+                    <div class="wc-img-wrap">
+                        <div class="wc-browser">
+                            <div class="wc-dots"><span class="bd-r"></span><span class="bd-y"></span><span class="bd-g"></span></div>
+                            <span class="wc-url">webcus.netlify.app</span>
+                        </div>
+                        <div class="wc-screen">
+                            <img src="Assests/WebCus Digital Solution.png" alt="WebCus Digital Solution" class="wc-img" loading="lazy">
+                            <div class="wc-hover-overlay">
+                                <a href="https://webcus.netlify.app/" target="_blank" class="wc-visit-btn">Visit Live Site →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wc-info">
+                        <span class="wc-tag">Corporate Landing</span>
+                        <h3 class="wc-title">WebCus Digital Solution</h3>
+                        <p class="wc-desc">Streamlined professional landing page for digital solutions — performance-optimized with high user-engagement design.</p>
+                        <p class="wc-tech">Modern JS · Component Architecture · CSS Variables</p>
+                        <a href="https://webcus.netlify.app/" target="_blank" class="wc-link">View Project →</a>
+                    </div>
+                </div>
+
+            </div><!-- end works-track -->
+            <!-- Drag hint -->
+            <div class="drag-hint">
+                <svg viewBox="0 0 40 16" width="40" height="16"><line x1="2" y1="8" x2="38" y2="8" stroke="currentColor" stroke-width="1.5"/><polyline points="32 3 38 8 32 13" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+                Drag to explore
+            </div>
+        </div>
+        <!-- Dots -->
+        <div class="works-dots" id="works-dots">
+            <span class="wd active" data-idx="0"></span>
+            <span class="wd" data-idx="1"></span>
+            <span class="wd" data-idx="2"></span>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: PHILOSOPHY ========== -->
+    <section id="philosophy" class="philosophy-section" data-section="4">
+        <div class="container">
+            <div class="philosophy-inner">
+                <div class="section-heading text-center">
+                    <p class="sh-tag">Vision &amp; Mindset</p>
+                    <h2 class="sh-title">Design <em>Philosophy</em></h2>
+                    <div class="sh-line center"></div>
+                </div>
+                <blockquote class="philosophy-quote">
+                    <span class="quote-mark">"</span>
+                    A great website is more than just graphics — it is an <em>ecosystem</em>. Because I manage retail and e-commerce projects from the ground up, I design with a deep understanding of practical business needs. Every button, banner, and layout choice I make is driven by one singular purpose: making digital spaces highly functional, beautifully aligned, and effortlessly easy to navigate.
+                    <span class="quote-mark closing">"</span>
+                </blockquote>
+                <div class="philosophy-pillars">
+                    <div class="pillar"><span class="pillar-num">01</span><h5>Function First</h5><p>Every visual element must serve a purpose — guiding the user toward an action.</p></div>
+                    <div class="pillar"><span class="pillar-num">02</span><h5>Brand Consistency</h5><p>Color, font, and layout choices create a cohesive, memorable identity.</p></div>
+                    <div class="pillar"><span class="pillar-num">03</span><h5>Performance Matters</h5><p>Fast-loading, optimized assets ensure users stay engaged and convert.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: CONTACT ========== -->
+    <section id="contact" class="contact-section" data-section="5">
+        <div class="container">
+            <div class="section-heading text-center">
+                <p class="sh-tag">Contact</p>
+                <h2 class="sh-title">Get In <em>Touch</em></h2>
+                <div class="sh-line center"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-col">
+                    <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><h5>Location</h5><p>Galle · Matara · Colombo, Sri Lanka</p></div></div>
+                    <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><h5>Phone</h5><p><a href="tel:+94770663154">+94 770 663 154</a></p></div></div>
+                    <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><h5>Email</h5><p><a href="mailto:chamilka.ch@gmail.com">chamilka.ch@gmail.com</a></p></div></div>
+                    <div class="contact-detail"><div class="cd-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><h5>WhatsApp</h5><p><a href="https://wa.me/94770663154" target="_blank">Chat on WhatsApp</a></p></div></div>
+                </div>
+                <div class="contact-form-col">
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group"><label for="cf-name">Your Name</label><input type="text" id="cf-name" placeholder="Chamilka Harshan" required></div>
+                            <div class="form-group"><label for="cf-email">Your Email</label><input type="email" id="cf-email" placeholder="hello@example.com" required></div>
+                        </div>
+                        <div class="form-group"><label for="cf-subject">Subject</label><input type="text" id="cf-subject" placeholder="Project / Collaboration"></div>
+                        <div class="form-group"><label for="cf-message">Message</label><textarea id="cf-message" rows="5" placeholder="Tell me about your project…" required></textarea></div>
+                        <button type="submit" class="main-btn" id="btn-send">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo"><img src="logo.jpg" alt="Logo">Harsh<span>webz</span></a>
+                    <p>Web Designer &amp; Entrepreneur<br>building digital experiences that convert.</p>
+                </div>
+                <div class="footer-links"><h5>Navigation</h5><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#works">Works</a></li><li><a href="#contact">Contact</a></li></ul></div>
+                <div class="footer-links"><h5>Find Me On</h5><ul><li><a href="https://github.com/chamilkaharshan" target="_blank">GitHub</a></li><li><a href="https://linkedin.com/in/chamilkaharshan" target="_blank">LinkedIn</a></li><li><a href="https://www.fiverr.com/s/2Kbx5kN" target="_blank">Fiverr</a></li><li><a href="https://instagram.com/chamilka_harshan" target="_blank">Instagram</a></li><li><a href="https://facebook.com/chamilkaharshan" target="_blank">Facebook</a></li></ul></div>
+                <div class="footer-contact"><h5>Let's Talk</h5><p>Ready to build something amazing?</p><a href="mailto:chamilka.ch@gmail.com" class="main-btn" id="btn-footer-email">Email Me</a></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kankanamge Chamilka Harshan (Harshwebz). All Rights Reserved.</p>
+                <p>Built with <span style="color:#0081c9">♥</span> in Sri Lanka</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
